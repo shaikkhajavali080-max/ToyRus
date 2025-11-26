@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ToysRus — Dynamic Kids Platform</title>
+
+<style>
+/* -----------------------------------
+   BASE DESIGN (taken from second code)
+------------------------------------ */
+:root{
+  --bg:#fffbe6;
+  --card:#ffffff;
+  --accent:#ff6f61;
+  --accent2:#ffd166;
+  --muted:#6b6b6b;
+  --radius:16px;
+  --shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:"Comic Sans MS","Comic Neue",Trebuchet MS,system-ui,sans-serif;
+  background:linear-gradient(180deg,var(--bg),#fff);
+  color:#222;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 20px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo .mark{
+  width:56px;height:56px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:900;
+  font-size:20px;
+  box-shadow:var(--shadow);
+}
+nav button{
+  background:var(--accent);
+  border:none;
+  color:white;
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+}
+
+/* -----------------------------------
+   SECTION CARD
+------------------------------------ */
+section{
+  background:var(--card);
+  padding:18px;
+  margin:20px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+h2,h3{margin-top:0;color:var(--accent);}
+
+/* -----------------------------------
+   PLAY ZONE
+------------------------------------ */
+.play-wrap{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.play-box{
+  flex:1;
+  background:var(--accent2);
+  padding:14px;
+  border-radius:14px;
+}
+.play-art{
+  flex:1;
+  min-height:140px;
+  background:linear-gradient(135deg,#fff7d6,#ffe7a0);
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  font-weight:bold;
+  color:#b35c00;
+}
+
+/* -----------------------------------
+   FILTERS LIKE FIRST CODE
+------------------------------------ */
+.filters{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.filters-group label{
+  font-size:12px;
+  font-weight:bold;
+}
+.filters select{
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  min-width:130px;
+}
+.reset-btn{
+  padding:8px 14px;
+  border-radius:12px;
+  background:#ececec;
+  border:none;
+}
+
+/* -----------------------------------
+   TOY GRID
+------------------------------------ */
+.toy-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.toy-card{
+  padding:12px;
+  background:#fff;
+  border-radius:14px;
+  border:1px solid #eee;
+  box-shadow:var(--shadow);
+  transition:.2s;
+}
+.toy-card:hover{
+  transform:translateY(-2px);
+}
+.pill{
+  display:inline-block;
+  padding:2px 8px;
+  background:#e4f7ff;
+  border-radius:999px;
+  font-size:11px;
+  margin-right:4px;
+}
+
+/* -----------------------------------
+   REVIEWS + STAR INPUT
+------------------------------------ */
+form input,form textarea{
+  width:100%;
+  padding:8px;
+  margin:5px 0 10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:14px;
+}
+.star-input span{
+  font-size:24px;
+  cursor:pointer;
+  margin-right:4px;
+  color:#ddd;
+}
+.star-input span.active{color:#ffc107;}
+
+/* Review list */
+.review-item{
+  border-bottom:1px solid #eee;
+  padding:10px 0;
+}
+
+/* -----------------------------------
+   AGE GATE (unchanged)
+------------------------------------ */
+.age-gate{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.age-box{
+  background:#fff;
+  width:90%;
+  max-width:480px;
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 24px 40px rgba(0,0,0,0.3);
+  text-align:center;
+}
+.age-controls{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-top:12px;
+}
+input[type="number"]{
+  width:120px;
+  padding:10px;
+  border:2px solid var(--accent2);
+  border-radius:12px;
+  font-size:18px;
+  text-align:center;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="mark">TR</div>
+    <div>
+      <h1>ToysRus — Kids Zone</h1>
+    </div>
+  </div>
+  <nav>
+    <button onclick="alert('Menu opened')">Menu</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- =======================
+      PLAY ZONE
+======================= -->
+<section>
+  <h2>🎮 Play Zone</h2>
+  <div class="play-wrap">
+    <div class="play-box">
+      <p>Welcome to the Play Zone — designed like Code 1.</p>
+      <button onclick="alert('Play Test Case: PASS — Button works')"
+        style="background:var(--accent);color:white;padding:10px 14px;border:none;border-radius:12px;">
+        ▶ Play
+      </button>
+    </div>
+
+    <div class="play-art">Kids • Fun • Toys</div>
+  </div>
+</section>
+
+<!-- =======================
+      SHOP SECTION
+======================= -->
+<section>
+  <h2>🛒 Shop Toys</h2>
+
+  <div class="filters">
+    <div class="filters-group">
+      <label>Age</label>
+      <select id="ageFilter" onchange="filterToys()">
+        <option value="all">All</option>
+        <option value="0-2">0-2</option>
+        <option value="3-5">3-5</option>
+        <option value="6-9">6-9</option>
+      </select>
+    </div>
+
+    <div class="filters-group">
+      <label>Category</label>
+      <select id="categoryFilter" onchange="filterToys()">
+        <option value="all">All</option>
+        <option value="puzzles">Puzzles</option>
+        <option value="outdoor">Outdoor</option>
+        <option value="educational">Educational</option>
+        <option value="plush">Plush</option>
+      </select>
+    </div>
+
+    <div class="filters-group">
+      <label>Brand</label>
+      <select id="brandFilter" onchange="filterToys()">
+        <option value="all">All</option>
+        <option value="brandA">Brand A</option>
+        <option value="brandB">Brand B</option>
+        <option value="brandC">Brand C</option>
+      </select>
+    </div>
+
+    <div>
+      <button class="reset-btn" onclick="resetFilters()">Reset</button>
+    </div>
+  </div>
+
+  <div class="toy-grid" id="toyGrid"></div>
+</section>
+
+<!-- =======================
+      REVIEWS
+======================= -->
+<section>
+  <h2>⭐ Reviews</h2>
+
+  <form id="reviewForm">
+    <input id="productName" placeholder="Product name">
+    <input id="reviewerName" placeholder="Your name">
+
+    <div>Rating</div>
+    <div id="starRating" class="star-input">
+      <span data-value="1">★</span>
+      <span data-value="2">★</span>
+      <span data-value="3">★</span>
+      <span data-value="4">★</span>
+      <span data-value="5">★</span>
+    </div>
+
+    <input type="hidden" id="rating">
+
+    <textarea id="reviewText" rows="2" placeholder="Write review"></textarea>
+    <button type="submit" id="submitBtn"
+      style="background:var(--accent);color:white;padding:10px;border:none;border-radius:12px;">
+      Add Review
+    </button>
+  </form>
+
+  <div id="reviewList"></div>
+</section>
+
+</main>
+
+<!-- =======================
+      AGE GATE (UNCHANGED)
+======================= -->
+<div class="age-gate" id="ageGate">
+  <div class="age-box">
+    <h2>Age Check</h2>
+    <p>This zone is for children under 10.</p>
+
+    <div class="age-controls">
+      <input type="number" id="ageInput" min="0" max="17">
+      <button class="cta" id="proceedBtn"
+        style="background:var(--accent);color:white;padding:10px 14px;border:none;border-radius:12px;">
+        Enter
+      </button>
+    </div>
+
+    <button id="parentsBtn" style="margin-top:10px;background:none;border:none;color:var(--muted);cursor:pointer">
+      I'm a parent — go to full site
+    </button>
+  </div>
+</div>
+
+<script>
+/* ===========================
+   TOYS DATA (like first code)
+=========================== */
+const toys = [
+  {name:"Rainbow Blocks", age:"0-2", category:"educational", brand:"brandA", price:700},
+  {name:"Wooden Train", age:"3-5", category:"outdoor", brand:"brandA", price:1100},
+  {name:"Science Kit", age:"6-9", category:"educational", brand:"brandB", price:999},
+  {name:"Puzzle Jungle", age:"6-9", category:"puzzles", brand:"brandC", price:899},
+  {name:"Cuddly Bear", age:"3-5", category:"plush", brand:"brandB", price:599}
+];
+
+function formatPrice(n){return "₹"+n.toLocaleString("en-IN");}
+
+function renderToys(list){
+  const grid = document.getElementById("toyGrid");
+  if(list.length===0){
+    grid.innerHTML="<p>No toys found</p>";
+    return;
+  }
+  grid.innerHTML=list.map(t=>`
+    <div class="toy-card">
+      <b>${t.name}</b>
+      <div><span class="pill">${t.age}</span>
+           <span class="pill">${t.category}</span>
+           <span class="pill">${t.brand}</span></div>
+      <div style="margin-top:6px;color:var(--accent);font-weight:bold">
+        ${formatPrice(t.price)}
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterToys(){
+  const a=document.getElementById("ageFilter").value;
+  const c=document.getElementById("categoryFilter").value;
+  const b=document.getElementById("brandFilter").value;
+
+  const out=toys.filter(t=>{
+    const ageOk=(a==="all"||t.age===a);
+    const catOk=(c==="all"||t.category===c);
+    const brOk=(b==="all"||t.brand===b);
+    return ageOk&&catOk&&brOk;
+  });
+
+  renderToys(out);
+}
+
+function resetFilters(){
+  document.getElementById("ageFilter").value="all";
+  document.getElementById("categoryFilter").value="all";
+  document.getElementById("brandFilter").value="all";
+  renderToys(toys);
+}
+
+renderToys(toys);
+
+/* ===========================
+   STAR RATING
+=========================== */
+const stars=document.querySelectorAll("#starRating span");
+const ratingInput=document.getElementById("rating");
+stars.forEach(s=>{
+  s.onclick=()=>{
+    const val=parseInt(s.dataset.value);
+    ratingInput.value=val;
+    stars.forEach(x=>x.classList.toggle("active",parseInt(x.dataset.value)<=val));
+  }
+});
+
+/* ===========================
+   REVIEWS
+=========================== */
+let reviews=[];
+let editing=null;
+
+function showTest(type,msg){
+  alert(`${type.toUpperCase()}: ${msg}`);
+}
+
+function renderReviews(){
+  const box=document.getElementById("reviewList");
+  if(reviews.length===0){
+    box.innerHTML="<p>No reviews yet</p>";
+    return;
+  }
+  box.innerHTML=reviews.map(r=>`
+    <div class="review-item">
+      <b>${r.product}</b> <span class="pill">⭐ ${r.rating}/5</span>
+      <div class="small">by ${r.name}</div>
+      <div>${r.text}</div>
+      <button onclick="editReview(${r.id})">Edit</button>
+      <button onclick="deleteReview(${r.id})">Delete</button>
+    </div>
+  `).join("");
+}
+
+document.getElementById("reviewForm").onsubmit=function(e){
+  e.preventDefault();
+
+  const p=productName.value.trim();
+  const n=reviewerName.value.trim();
+  const r=parseInt(ratingInput.value);
+  const t=reviewText.value.trim();
+
+  if(!p||!n||!r||!t){
+    return showTest("fail","All fields required");
+  }
+
+  if(editing===null){
+    reviews.push({id:Date.now(),product:p,name:n,rating:r,text:t});
+    showTest("pass","Review added");
+  }else{
+    reviews=reviews.map(x=>x.id===editing?{...x,product:p,name:n,rating:r,text:t}:x);
+    showTest("pass","Review updated");
+    editing=null;
+    submitBtn.textContent="Add Review";
+  }
+
+  productName.value="";
+  reviewerName.value="";
+  reviewText.value="";
+  ratingInput.value="";
+  stars.forEach(s=>s.classList.remove("active"));
+
+  renderReviews();
+};
+
+function editReview(id){
+  const r=reviews.find(x=>x.id===id);
+  if(!r) return showTest("fail","Review not found");
+
+  productName.value=r.product;
+  reviewerName.value=r.name;
+  reviewText.value=r.text;
+  ratingInput.value=r.rating;
+
+  stars.forEach(s=>s.classList.toggle("active",parseInt(s.dataset.value)<=r.rating));
+
+  editing=id;
+  submitBtn.textContent="Update Review";
+}
+
+function deleteReview(id){
+  if(!confirm("Delete?")){
+    return showTest("fail","User cancelled");
+  }
+  reviews=reviews.filter(x=>x.id!==id);
+  showTest("pass","Review deleted");
+  renderReviews();
+}
+
+renderReviews();
+
+/* ===========================
+   AGE GATE (UNCHANGED)
+=========================== */
+const ageGate=document.getElementById("ageGate");
+const proceedBtn=document.getElementById("proceedBtn");
+
+proceedBtn.onclick=()=>{
+  const age=parseInt(document.getElementById("ageInput").value);
+  if(isNaN(age)) return alert("Enter age");
+
+  if(age<10){
+    ageGate.style.display="none";
+  }else{
+    alert("This area is only for kids under 10.");
+  }
+};
+
+parentsBtn.onclick=()=>location.href="#full-site";
+
+</script>
+
+</body>
+</html>
